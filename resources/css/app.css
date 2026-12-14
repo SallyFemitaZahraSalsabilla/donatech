@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* File yang dipindai Tailwind untuk mencari class yang dipakai */
+@source '../views';
+@source '../js';
+@source '../../app';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php';
+
+/* Class yang sering dipakai, supaya tidak menulis ulang di setiap halaman */
+@layer components {
+  .btn {
+    @apply inline-block rounded px-4 py-2 text-sm font-medium;
+  }
+  .btn-primary {
+    @apply bg-green-600 text-white hover:bg-green-700;
+  }
+  .btn-secondary {
+    @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-100;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+
+  .form-label {
+    @apply mb-1 block text-sm font-medium text-gray-700;
+  }
+  .form-input {
+    @apply block w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-green-600 focus:outline-none;
+  }
+  .form-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+
+  .card {
+    @apply rounded border border-gray-200 bg-white;
+  }
+  .badge {
+    @apply inline-block rounded px-2 py-0.5 text-xs font-medium;
+  }
+
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-gray-200 bg-gray-50 px-3 py-2 font-semibold text-gray-600;
+  }
+  .table td {
+    @apply border-b border-gray-100 px-3 py-2;
+  }
+}
