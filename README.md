@@ -28,7 +28,7 @@ Tidak memakai Livewire, Breeze, Jetstream, Filament, atau starter kit lain. Aute
 
 ```bash
 # 1. Ekstrak ZIP / clone repository lalu masuk ke folder project
-cd donatech-project
+cd donatech
 
 # 2. Install dependency PHP (folder vendor/)
 composer install
@@ -50,7 +50,7 @@ php artisan serve
 
 Buka http://localhost:8000
 
-> File ZIP sudah berisi hasil build di `public/build`, jadi langkah 5 bisa dilewati kalau hanya ingin mencoba. Setelah mengubah file Blade/CSS/Vue, jalankan lagi `npm run build` (atau biarkan `npm run dev` berjalan).
+File ZIP sudah berisi hasil build di `public/build`, jadi langkah 5 bisa dilewati kalau hanya ingin mencoba. Setelah mengubah file Blade/CSS/Vue, jalankan lagi `npm run build` (atau biarkan `npm run dev` berjalan).
 
 Reset database ke data contoh kapan saja dengan `php artisan migrate:fresh --seed`.
 
@@ -111,7 +111,7 @@ Blade adalah template utama. Vue hanya dipakai untuk satu komponen:
 
 ## 6. Alur kerja GitHub
 
-Repository: `donatech-project`. Disarankan:
+Repository: `donatech`. Disarankan:
 
 1. Ketua membuat repo, lalu push **kerangka + autentikasi** (pekerjaan kelompok).
 2. Setiap anggota membuat branch sendiri, misalnya `fitur/program-donasi`, lalu commit file modulnya secara bertahap:
@@ -125,7 +125,7 @@ Repository: `donatech-project`. Disarankan:
 
 Contoh pesan commit: `feat: add donor transaction module`, `feat: add beneficiary management`, `feat: add fund distribution module`, `fix: validate distribution amount`.
 
-> Setiap anggota wajib memahami isi modulnya sendiri karena akan ditanya saat presentasi.
+Setiap anggota wajib memahami isi modulnya sendiri karena akan ditanya saat presentasi.
 
 ---
 

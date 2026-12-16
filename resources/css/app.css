@@ -52,7 +52,6 @@
   }
 }
 
-
 /* DONATECH Terracotta & Cream palette — color-only theme */
 :root {
   --donatech-terracotta: #A64B36;
@@ -79,7 +78,7 @@
 .bg-green-900 {
   background-color: var(--donatech-terracotta-deep) !important;
 }
-.hover\\:bg-green-700:hover {
+.hover\:bg-green-700:hover {
   background-color: var(--donatech-terracotta-hover) !important;
 }
 .text-green-700,
@@ -98,7 +97,7 @@
 .border-green-300 {
   border-color: var(--donatech-gold) !important;
 }
-.focus\\:border-green-600:focus {
+.focus\:border-green-600:focus {
   border-color: var(--donatech-terracotta) !important;
 }
 
@@ -136,4 +135,3 @@
 .border-gray-100 {
   border-color: #F0E7DF !important;
 }
-
