@@ -7,7 +7,7 @@
     <title>@yield('title') - DONATECH</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="public-page-bg text-gray-800">
 
     {{-- Navbar --}}
     <nav class="bg-green-700 text-white">
@@ -30,8 +30,7 @@
                         <button class="hover:underline">Logout</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="hover:underline">Masuk</a>
-                    <a href="{{ route('register') }}" class="rounded bg-white px-3 py-1 text-green-700">Daftar</a>
+                    <a href="{{ route('login') }}" class="hover:underline">Login Admin</a>
                 @endauth
             </div>
         </div>

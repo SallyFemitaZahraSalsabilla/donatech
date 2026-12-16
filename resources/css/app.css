@@ -135,3 +135,19 @@
 .border-gray-100 {
   border-color: #F0E7DF !important;
 }
+/* Background foto DONATECH */
+body.public-page-bg {
+    background-image:
+        linear-gradient(
+            rgba(250, 245, 239, 0.35),
+            rgba(250, 245, 239, 0.35)
+        ),
+        url('/images/bg.donasi.png') !important;
+
+    background-color: transparent;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
