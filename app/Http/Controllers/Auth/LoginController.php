@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,7 @@ class LoginController extends Controller
     {
         return view('auth.login');
     }
-
+ 
     public function store(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -28,30 +29,43 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        // Batasi percobaan login: maksimal 5x per menit per email + IP.
-        $throttleKey = Str::transliterate(Str::lower($request->input('email')).'|'.$request->ip());
+        // Login hanya diperbolehkan untuk Admin.
+        $credentials['role'] = User::ROLE_ADMIN;
 
+        // Membuat kunci pembatas percobaan login.
+        $throttleKey = Str::transliterate(
+            Str::lower($request->input('email')) . '|' . $request->ip()
+        );
+
+        // Maksimal 5 percobaan login per menit.
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             throw ValidationException::withMessages([
-                'email' => __('auth.throttle', ['seconds' => RateLimiter::availableIn($throttleKey)]),
+                'email' => __('auth.throttle', [
+                    'seconds' => RateLimiter::availableIn($throttleKey)
+                ]),
             ]);
         }
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        // Memeriksa email, password, dan role Admin.
+        if (!Auth::attempt(
+            $credentials,
+            $request->boolean('remember')
+        )) {
             RateLimiter::hit($throttleKey);
 
             throw ValidationException::withMessages([
-                'email' => __('auth.failed'),
+                'email' => 'Email atau password salah, atau akun bukan Administrator.',
             ]);
         }
 
-        RateLimiter::clear($throttleKey);
-        $request->session()->regenerate();
+    // Login berhasil.
+    RateLimiter::clear($throttleKey);
 
-        return redirect()->intended($request->user()->homeRoute())
-            ->with('success', 'Berhasil login. Halo, '.$request->user()->name.'!');
-    }
+    $request->session()->regenerate();
 
+    return redirect()->intended($request->user()->homeRoute())
+        ->with('success', 'Berhasil login sebagai Administrator.');
+}
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();

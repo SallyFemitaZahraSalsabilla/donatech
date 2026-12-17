@@ -4,8 +4,9 @@
 
 @section('content')
     <h1 class="text-2xl font-bold text-gray-800">Masuk ke akun Anda</h1>
-    <p class="mt-1 text-sm text-gray-500">Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-green-700 hover:underline">Daftar sebagai donatur</a></p>
-
+    <p class="mt-1 text-sm text-gray-500">
+        Silakan masuk menggunakan akun administrator DONATECH.
+    </p>
     <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
         @csrf
         <div>
@@ -32,11 +33,12 @@
 
     @if (app()->isLocal())
         <div class="mt-8 rounded-lg border border-dashed border-gray-300 bg-white p-4 text-xs text-gray-600">
-            <p class="mb-2 font-semibold text-gray-700">Akun demo (password: <code>password</code>)</p>
+            <p class="mb-2 font-semibold text-gray-700">
+                Akun Administrator
+            </p>
             <ul class="space-y-1 font-mono">
-                <li>admin@donatech.test — Admin</li>
-                <li>pengelola@donatech.test — Pengelola Penyaluran</li>
-                <li>donatur@donatech.test — Donatur</li>
+                <li>Email: admin@donatech.test</li>
+                <li>Password: password</li>
             </ul>
         </div>
     @endif
