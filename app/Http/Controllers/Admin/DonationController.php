@@ -33,6 +33,7 @@ class DonationController extends Controller
                 });
             })
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('metode'), fn ($q) => $q->where('payment_method', $request->metode))
             ->when($request->filled('dari'), fn ($q) => $q->whereDate('created_at', '>=', $request->dari))
             ->when($request->filled('sampai'), fn ($q) => $q->whereDate('created_at', '<=', $request->sampai))
             ->latest()
