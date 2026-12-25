@@ -26,8 +26,7 @@
 
     <table class="table">
         <thead>
-            <tr><th>Order ID</th><th>Donatur</th><th>Program</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Aksi</th></tr>
-        </thead>
+            <tr><th>Order ID</th><th>Donatur</th><th>Program</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>        </thead>
         <tbody>
             @forelse ($donations as $donation)
                 <tr>
@@ -37,6 +36,7 @@
                     <td>{{ rupiah($donation->amount) }}</td>
                     <td>{{ $donation->methodLabel() }}</td>
                     <td><span class="badge {{ $donation->statusClass() }}">{{ $donation->statusLabel() }}</span></td>
+                    <td class="whitespace-nowrap">{{ $donation->created_at->format('d/m/Y H:i') }}</td>
                     <td class="whitespace-nowrap">
                         <a href="{{ route('admin.donations.show', $donation) }}" class="btn btn-sm btn-secondary">Detail</a>
                         <a href="{{ route('admin.donations.edit', $donation) }}" class="btn btn-sm btn-secondary">Edit</a>
@@ -46,7 +46,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="text-center text-gray-500">Data tidak ditemukan.</td></tr>
+                <tr><td colspan="8" class="text-center text-gray-500">Data tidak ditemukan.</td></tr>
             @endforelse
         </tbody>
     </table>
