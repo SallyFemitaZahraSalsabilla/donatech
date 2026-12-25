@@ -17,6 +17,12 @@
                 <option value="{{ $key }}" @selected(request('status') === $key)>{{ $status['label'] }}</option>
             @endforeach
         </select>
+        <select name="metode" class="form-input max-w-40">
+            <option value="">Semua metode</option>
+            @foreach (\App\Models\Donation::METHODS as $key => $label)
+                <option value="{{ $key }}" @selected(request('metode') === $key)>{{ $label }}</option>
+            @endforeach
+        </select>
         <input type="date" name="dari" value="{{ request('dari') }}" class="form-input max-w-40" title="Dari tanggal">
         <input type="date" name="sampai" value="{{ request('sampai') }}" class="form-input max-w-40" title="Sampai tanggal">
                 <button class="btn btn-secondary">Cari</button>
