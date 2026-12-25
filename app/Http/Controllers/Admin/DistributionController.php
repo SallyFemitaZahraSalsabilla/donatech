@@ -26,7 +26,9 @@ class DistributionController extends Controller
     public function index(Request $request): View
     {
         $distributions = Distribution::query()
+            // Eager loading relasi agar nama program/penerima tidak di-query berulang (N+1)
             ->with(['program', 'beneficiary', 'user'])
+            // Pencarian berdasarkan kode, keterangan, atau nama penerima
             ->when($request->filled('q'), function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
                     $q->where('code', 'like', '%'.$request->q.'%')
@@ -34,8 +36,10 @@ class DistributionController extends Controller
                         ->orWhereHas('beneficiary', fn ($b) => $b->where('name', 'like', '%'.$request->q.'%'));
                 });
             })
+            // Filter opsional berdasarkan program dan status penyaluran
             ->when($request->filled('program'), fn ($q) => $q->where('program_id', $request->program))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            // Urutkan dari tanggal penyaluran terbaru, tampilkan 10 data per halaman
             ->latest('distributed_at')
             ->latest('id')
             ->paginate(10)
@@ -47,6 +51,7 @@ class DistributionController extends Controller
         ]);
     }
 
+    /** CREATE (form) - menampilkan form kosong dengan status default "Disalurkan" dan tanggal hari ini. */
     public function create(Request $request): View
     {
         return view('admin.distributions.form', [
@@ -59,9 +64,11 @@ class DistributionController extends Controller
         ]);
     }
 
+    /** CREATE (simpan) - memvalidasi input lalu menyimpan penyaluran baru. */
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
+        // Mencatat admin yang sedang login sebagai pencatat penyaluran
         $data['user_id'] = $request->user()->id;
 
         $distribution = Distribution::create($data);
@@ -70,6 +77,7 @@ class DistributionController extends Controller
             ->with('success', 'Penyaluran '.$distribution->code.' berhasil dicatat.');
     }
 
+    /** READ (detail) - menampilkan satu data penyaluran beserta program, penerima, dan pencatatnya. */
     public function show(Distribution $distribution): View
     {
         $distribution->load('program.category', 'beneficiary', 'user');
@@ -77,6 +85,7 @@ class DistributionController extends Controller
         return view('admin.distributions.show', compact('distribution'));
     }
 
+    /** UPDATE (form) - menampilkan form yang sudah terisi data penyaluran lama. */
     public function edit(Distribution $distribution): View
     {
         return view('admin.distributions.form', [
@@ -85,6 +94,7 @@ class DistributionController extends Controller
         ]);
     }
 
+    /** UPDATE (simpan) - memvalidasi ulang lalu memperbarui data penyaluran. */
     public function update(Request $request, Distribution $distribution): RedirectResponse
     {
         $distribution->update($this->validated($request, $distribution));
@@ -92,6 +102,7 @@ class DistributionController extends Controller
         return redirect()->route('admin.distributions.index')->with('success', 'Data penyaluran berhasil diperbarui.');
     }
 
+    /** DELETE - menghapus data penyaluran (dana kembali dihitung sebagai dana tersedia). */
     public function destroy(Distribution $distribution): RedirectResponse
     {
         $distribution->delete();
@@ -127,8 +138,10 @@ class DistributionController extends Controller
     /** Dana tersedia = donasi berhasil - seluruh penyaluran (kecuali data yang sedang diedit). */
     private function availableFund(int $programId, ?int $exceptDistributionId = null): int
     {
+        // Total donasi berstatus Berhasil pada program ini
         $collected = Donation::where('program_id', $programId)->where('status', Donation::STATUS_PAID)->sum('amount');
 
+        // Total dana yang sudah dialokasikan (direncanakan + disalurkan)
         $allocated = Distribution::where('program_id', $programId)
             ->when($exceptDistributionId, fn ($q) => $q->where('id', '!=', $exceptDistributionId))
             ->sum('amount');
@@ -136,6 +149,10 @@ class DistributionController extends Controller
         return (int) ($collected - $allocated);
     }
 
+    /**
+     * Validasi input form penyaluran, ditambah aturan transparansi:
+     * nominal tidak boleh melebihi dana tersedia pada program yang dipilih.
+     */
     private function validated(Request $request, ?Distribution $distribution = null): array
     {
         $data = $request->validate([
@@ -149,6 +166,7 @@ class DistributionController extends Controller
 
         $available = $this->availableFund((int) $data['program_id'], $distribution?->id);
 
+        // Tolak penyaluran jika nominal lebih besar dari dana tersedia
         if ($data['amount'] > $available) {
             throw ValidationException::withMessages([
                 'amount' => 'Nominal melebihi dana tersedia pada program ini ('.rupiah(max(0, $available)).').',
