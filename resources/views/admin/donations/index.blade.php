@@ -17,7 +17,11 @@
                 <option value="{{ $key }}" @selected(request('status') === $key)>{{ $status['label'] }}</option>
             @endforeach
         </select>
-        <button class="btn btn-secondary">Cari</button>
+        <input type="date" name="dari" value="{{ request('dari') }}" class="form-input max-w-40" title="Dari tanggal">
+        <input type="date" name="sampai" value="{{ request('sampai') }}" class="form-input max-w-40" title="Sampai tanggal">
+                <button class="btn btn-secondary">Cari</button>
+        <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary">Reset</a>
+        @error('sampai') <p class="form-error w-full">{{ $message }}</p> @enderror
     </form>
 
     <table class="table">

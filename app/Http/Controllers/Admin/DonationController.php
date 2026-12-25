@@ -16,9 +16,14 @@ use Illuminate\View\View;
  */
 class DonationController extends Controller
 {
-    /** READ - tabel transaksi + pencarian + filter status. */
+    /** READ - tabel transaksi + pencarian + filter status + filter tanggal. */
     public function index(Request $request): View
     {
+        $request->validate([
+            'dari' => ['nullable', 'date'],
+            'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
+        ]);
+
         $donations = Donation::with('program')
             ->when($request->filled('q'), function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
@@ -28,6 +33,8 @@ class DonationController extends Controller
                 });
             })
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('dari'), fn ($q) => $q->whereDate('created_at', '>=', $request->dari))
+            ->when($request->filled('sampai'), fn ($q) => $q->whereDate('created_at', '<=', $request->sampai))
             ->latest()
             ->paginate(10)
             ->withQueryString();
