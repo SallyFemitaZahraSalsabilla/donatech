@@ -17,6 +17,12 @@
                 <option value="{{ $key }}" @selected(request('status') === $key)>{{ $status['label'] }}</option>
             @endforeach
         </select>
+        <select name="metode" class="form-input max-w-40">
+            <option value="">Semua metode</option>
+            @foreach (\App\Models\Donation::METHODS as $key => $label)
+                <option value="{{ $key }}" @selected(request('metode') === $key)>{{ $label }}</option>
+            @endforeach
+        </select>
         <input type="date" name="dari" value="{{ request('dari') }}" class="form-input max-w-40" title="Dari tanggal">
         <input type="date" name="sampai" value="{{ request('sampai') }}" class="form-input max-w-40" title="Sampai tanggal">
                 <button class="btn btn-secondary">Cari</button>
@@ -26,8 +32,7 @@
 
     <table class="table">
         <thead>
-            <tr><th>Order ID</th><th>Donatur</th><th>Program</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Aksi</th></tr>
-        </thead>
+            <tr><th>Order ID</th><th>Donatur</th><th>Program</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>        </thead>
         <tbody>
             @forelse ($donations as $donation)
                 <tr>
@@ -37,6 +42,7 @@
                     <td>{{ rupiah($donation->amount) }}</td>
                     <td>{{ $donation->methodLabel() }}</td>
                     <td><span class="badge {{ $donation->statusClass() }}">{{ $donation->statusLabel() }}</span></td>
+                    <td class="whitespace-nowrap">{{ $donation->created_at->format('d/m/Y H:i') }}</td>
                     <td class="whitespace-nowrap">
                         <a href="{{ route('admin.donations.show', $donation) }}" class="btn btn-sm btn-secondary">Detail</a>
                         <a href="{{ route('admin.donations.edit', $donation) }}" class="btn btn-sm btn-secondary">Edit</a>
@@ -46,7 +52,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="text-center text-gray-500">Data tidak ditemukan.</td></tr>
+                <tr><td colspan="8" class="text-center text-gray-500">Data tidak ditemukan.</td></tr>
             @endforelse
         </tbody>
     </table>
