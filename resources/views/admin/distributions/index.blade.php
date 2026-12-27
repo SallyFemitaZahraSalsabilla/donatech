@@ -36,7 +36,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="7" class="text-center text-gray-500">Data tidak ditemukan.</td></tr>
+                <tr><td colspan="7" class="text-center text-gray-500">Data penyaluran tidak ditemukan.</td></tr>
             @endforelse
         </tbody>
     </table>
