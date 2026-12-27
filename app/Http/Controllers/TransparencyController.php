@@ -20,6 +20,7 @@ class TransparencyController extends Controller
             ->orderBy('title')
             ->get();
 
+        // total dana
         $totals = [
             'collected' => (int) Donation::where('status', Donation::STATUS_PAID)->sum('amount'),
             'distributed' => (int) Distribution::where('status', Distribution::STATUS_DONE)->sum('amount'),
@@ -28,6 +29,7 @@ class TransparencyController extends Controller
         ];
         $totals['balance'] = $totals['collected'] - $totals['distributed'];
 
+        // penyaluran terbaru
         $distributions = Distribution::with(['program', 'beneficiary'])
             ->latest('distributed_at')
             ->limit(20)

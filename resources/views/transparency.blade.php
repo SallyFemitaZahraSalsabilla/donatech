@@ -1,16 +1,19 @@
 @extends('layouts.app')
 
+{{-- [ANGGOTA 4] Halaman Transparansi Dana (publik) --}}
 @section('title', 'Transparansi Dana')
 
 @section('content')
 <h1 class="mb-4 text-2xl font-bold">Laporan Transparansi Dana</h1>
 
+{{-- ringkasan dana --}}
 <div class="mb-6 grid gap-4 sm:grid-cols-3">
     <div class="card p-4"><p class="text-sm text-gray-500">Total dana masuk</p><p class="text-lg font-bold">{{ rupiah($totals['collected']) }}</p></div>
     <div class="card p-4"><p class="text-sm text-gray-500">Total dana tersalur</p><p class="text-lg font-bold">{{ rupiah($totals['distributed']) }}</p></div>
     <div class="card p-4"><p class="text-sm text-gray-500">Sisa dana</p><p class="text-lg font-bold">{{ rupiah($totals['balance']) }}</p></div>
 </div>
 
+{{-- rincian per program --}}
 <div class="card mb-6 overflow-x-auto p-4">
     <h2 class="mb-3 font-bold">Rincian per Program</h2>
     <table class="table">
@@ -34,6 +37,7 @@
     </table>
 </div>
 
+{{-- penyaluran terbaru --}}
 <div class="card overflow-x-auto p-4">
     <h2 class="mb-3 font-bold">Penyaluran Terbaru</h2>
     <table class="table">
