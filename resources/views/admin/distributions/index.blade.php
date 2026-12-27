@@ -9,11 +9,13 @@
 
 @section('content')
 <div class="card overflow-x-auto p-4">
+    {{-- pencarian --}}
     <form method="GET" class="mb-4 flex gap-2">
         <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari kode, penerima, atau keterangan..." class="form-input max-w-xs">
         <button class="btn btn-secondary">Cari</button>
     </form>
 
+    {{-- tabel penyaluran --}}
     <table class="table">
         <thead>
             <tr><th>Kode</th><th>Tanggal</th><th>Program</th><th>Penerima</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr>

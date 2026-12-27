@@ -9,6 +9,7 @@
 @endsection
 
 @section('content')
+{{-- detail penyaluran --}}
 <div class="card max-w-2xl p-4">
     <table class="table">
         <tr><td class="w-48 text-gray-500">Kode</td><td>{{ $distribution->code }}</td></tr>

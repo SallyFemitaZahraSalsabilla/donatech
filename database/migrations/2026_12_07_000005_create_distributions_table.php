@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('distributions', function (Blueprint $table) {
             $table->id();
             $table->string('code', 20)->unique();            // SLR-0001
+            // relasi ke program dan penerima
             $table->foreignId('program_id')->constrained()->restrictOnDelete();
             $table->foreignId('beneficiary_id')->constrained()->restrictOnDelete();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete(); // pencatat
