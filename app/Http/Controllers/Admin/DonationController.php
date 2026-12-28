@@ -16,7 +16,7 @@ use Illuminate\View\View;
  */
 class DonationController extends Controller
 {
-    /** READ - tabel transaksi + pencarian + filter status + filter tanggal. */
+    // READ - tabel transaksi + pencarian + filter status + filter tanggal.
     public function index(Request $request): View
     {
         $request->validate([
@@ -43,7 +43,7 @@ class DonationController extends Controller
         return view('admin.donations.index', compact('donations'));
     }
 
-    /** CREATE - form tambah donasi. */
+    // CREATE - form tambah donasi. 
     public function create(): View
     {
         return view('admin.donations.form', [
@@ -52,7 +52,7 @@ class DonationController extends Controller
         ]);
     }
 
-    /** CREATE - simpan donasi baru. */
+    // CREATE - simpan donasi baru.
     public function store(Request $request): RedirectResponse
     {
         $donation = Donation::create($this->validated($request));
@@ -61,7 +61,7 @@ class DonationController extends Controller
             ->with('success', 'Transaksi '.$donation->order_id.' berhasil disimpan.');
     }
 
-    /** READ - detail transaksi. */
+    // READ - detail transaksi.
     public function show(Donation $donation): View
     {
         $donation->load('program', 'user');
@@ -69,7 +69,7 @@ class DonationController extends Controller
         return view('admin.donations.show', compact('donation'));
     }
 
-    /** UPDATE - form edit. */
+    // UPDATE - form edit.
     public function edit(Donation $donation): View
     {
         return view('admin.donations.form', [
@@ -78,7 +78,7 @@ class DonationController extends Controller
         ]);
     }
 
-    /** UPDATE - simpan perubahan. */
+    // UPDATE - simpan perubahan.
     public function update(Request $request, Donation $donation): RedirectResponse
     {
         $donation->update($this->validated($request, $donation));
@@ -86,7 +86,7 @@ class DonationController extends Controller
         return redirect()->route('admin.donations.index')->with('success', 'Transaksi berhasil diperbarui.');
     }
 
-    /** DELETE - hanya transaksi yang belum berhasil yang boleh dihapus. */
+    // DELETE - hanya transaksi yang belum berhasil yang boleh dihapus.
     public function destroy(Donation $donation): RedirectResponse
     {
         if ($donation->isPaid()) {
