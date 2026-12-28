@@ -42,7 +42,7 @@
     <div class="grid gap-5 md:grid-cols-3">
         <div>
             <label for="amount" class="form-label">Nominal (Rp)</label>
-            <input id="amount" type="number" min="1000" step="1000" name="amount" value="{{ old('amount', $distribution->amount) }}" class="form-input" required>
+            <input id="amount" type="number" min="1000" step="1000" name="amount" value="{{ old('amount', $distribution->amount) }}" class="form-input" placeholder="Contoh: 500000" required>
             @error('amount') <p class="form-error">{{ $message }}</p> @enderror
         </div>
         <div>

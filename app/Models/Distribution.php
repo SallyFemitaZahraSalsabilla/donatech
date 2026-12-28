@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** [ANGGOTA 4] Model penyaluran bantuan */
 class Distribution extends Model
 {
+    // status penyaluran
     public const STATUS_PLANNED = 'direncanakan';
     public const STATUS_DONE = 'disalurkan';
 
@@ -33,6 +35,7 @@ class Distribution extends Model
         ];
     }
 
+    /** Kode otomatis SLR-xxxx */
     protected static function booted(): void
     {
         static::saving(function (Distribution $distribution) {
@@ -43,6 +46,7 @@ class Distribution extends Model
         });
     }
 
+    // relasi
     public function program(): BelongsTo
     {
         return $this->belongsTo(Program::class);
